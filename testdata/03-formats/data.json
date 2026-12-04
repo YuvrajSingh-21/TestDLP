@@ -1,1 +1,6 @@
-{"user": "Ravi", "aadhaar": "234123412346", "bank": {"ifsc": "HDFC0001234"}}
+{
+  "user": "Ravi",
+  "aadhaar": "234123412346",
+  "ifsc": "HDFC0001234",
+  "card": "4705132188352851"
+}

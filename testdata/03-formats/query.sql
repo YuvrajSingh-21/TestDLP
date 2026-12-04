@@ -1,1 +1,1 @@
-INSERT INTO kyc (name, aadhaar, ifsc) VALUES ('Ravi','234123412346','HDFC0001234');
+INSERT INTO kyc (name, aadhaar, ifsc, card) VALUES ('Ravi','234123412346','HDFC0001234','4705132188352851');
