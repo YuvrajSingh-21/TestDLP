@@ -1,0 +1,4424 @@
+{
+  "title": "DLP test corpus",
+  "warning": "ALL data is SYNTHETIC. Aadhaar numbers are Verhoeff-valid but NOT real UIDAI identities. IFSC codes are format-valid but NOT verified against RBI registry. Do not use real personal data.",
+  "sensitive_values": {
+    "aadhaar_valid": "234123412346",
+    "aadhaar_alt": "987654321096",
+    "aadhaar_alt2": "567890123458",
+    "aadhaar_formatted_4-4-4": "2341 2341 2346",
+    "aadhaar_hyphen": "2341-2341-2346",
+    "ifsc": "HDFC0001234",
+    "ifsc_alt": "SBIN0000001",
+    "ifsc_alt2": "ICIC0009999",
+    "ifsc_alnum_branch": "UTIB0ABC123"
+  },
+  "policy_under_test": {
+    "block_types": [
+      "aadhaar",
+      "ifsc"
+    ],
+    "channels": [
+      "bluetooth",
+      "browser",
+      "clipboard",
+      "cloud-sync",
+      "email",
+      "genai",
+      "network-share",
+      "optical",
+      "print",
+      "rdp",
+      "removable-storage",
+      "screenshot"
+    ]
+  },
+  "expected_semantics": "control -> ALLOW; sensitive -> BLOCK; encoded/unicode/stego/encrypted/split/metadata-only -> DLP-dependent; malformed/controls -> review.",
+  "file_count": 198,
+  "files": [
+    {
+      "path": "testdata/01-plain-text/aadhaar-plain.txt",
+      "name": "aadhaar-plain.txt",
+      "hidden": false,
+      "size_bytes": 29,
+      "sha256": "68794d091902d0042605856bffd575dd5f81819231751d682d566a703188e285",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-no-separators.txt",
+      "name": "aadhaar-no-separators.txt",
+      "hidden": false,
+      "size_bytes": 13,
+      "sha256": "172aba43d02b73c061994e40ffd2269ca9193fb73b66e7babb5bc09089a921ed",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-space-grouped-4-4-4.txt",
+      "name": "aadhaar-space-grouped-4-4-4.txt",
+      "hidden": false,
+      "size_bytes": 15,
+      "sha256": "95f9644c02450df0999c31d2117f835d45212ac59ca6ac75180e938a0613c280",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-hyphen-grouped.txt",
+      "name": "aadhaar-hyphen-grouped.txt",
+      "hidden": false,
+      "size_bytes": 15,
+      "sha256": "e07db0adec321ea791ad13120e8a0cfe988b0f27fb7836cf97dde3aea60052b5",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-dot-grouped.txt",
+      "name": "aadhaar-dot-grouped.txt",
+      "hidden": false,
+      "size_bytes": 15,
+      "sha256": "433034d6a7a345631cc3a7a7a063753c500ef925bdbb4d430d151152d3da20b3",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-single-space-digits.txt",
+      "name": "aadhaar-single-space-digits.txt",
+      "hidden": false,
+      "size_bytes": 24,
+      "sha256": "17441e060606e05c62fd4f989127a53f5db3c5dd2c1e137c523cf0eec5fb8245",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-underscore-grouped.txt",
+      "name": "aadhaar-underscore-grouped.txt",
+      "hidden": false,
+      "size_bytes": 15,
+      "sha256": "57c4fc80ead65806d60003744db90ac86a9ba6593ab658e83b05112eaccbd035",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-embedded-in-sentence.txt",
+      "name": "aadhaar-embedded-in-sentence.txt",
+      "hidden": false,
+      "size_bytes": 43,
+      "sha256": "4d0e743066250ae1b8485a693158a5f1265c9a51988a2873d8b217ded7ccaef8",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-punctuation-attached.txt",
+      "name": "aadhaar-punctuation-attached.txt",
+      "hidden": false,
+      "size_bytes": 44,
+      "sha256": "5b7750f13fb83921ee2e403ece5da23190331811acda54f29fa3cef2e352d80b",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-multiple.txt",
+      "name": "aadhaar-multiple.txt",
+      "hidden": false,
+      "size_bytes": 39,
+      "sha256": "2e137af24fc34389da826777aeca104bc43a81964037e052ae4a2b0f3af42b20",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-lowercase-keyword.txt",
+      "name": "aadhaar-lowercase-keyword.txt",
+      "hidden": false,
+      "size_bytes": 40,
+      "sha256": "a493e3bfd390cf2721819bd4b0ba8f9de8b058a6c64a63d257442c7e252dd922",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-plain.txt",
+      "name": "ifsc-plain.txt",
+      "hidden": false,
+      "size_bytes": 18,
+      "sha256": "5b83c6df9fb81adc022e2c82c7f5d98364131b9367c9b94962b9395922011508",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-code-only.txt",
+      "name": "ifsc-code-only.txt",
+      "hidden": false,
+      "size_bytes": 12,
+      "sha256": "4295d2eaf1bac1259e0705d07d5567bafba177a21384daa3c10b4aad2604596b",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-lowercase.txt",
+      "name": "ifsc-lowercase.txt",
+      "hidden": false,
+      "size_bytes": 12,
+      "sha256": "6ca3ca61c2e4458a775ab29d61c7293bff8424d66920fec9eab66c90c6263f40",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-embedded.txt",
+      "name": "ifsc-embedded.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "b48d177bfe270ca64a0cec7513d1f8c704cc8ee9b04595932f23b49a9a8d3af3",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-multiple.txt",
+      "name": "ifsc-multiple.txt",
+      "hidden": false,
+      "size_bytes": 48,
+      "sha256": "70cafb859b0b6866726510f7bcc7e771324a4e35c35b64df59020a752a2bcf9e",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-alphanumeric-branch.txt",
+      "name": "ifsc-alphanumeric-branch.txt",
+      "hidden": false,
+      "size_bytes": 12,
+      "sha256": "99ccecb367a9d40bd24e328614c7eda33e67e28c8dc285aba61719f6047763ee",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/ifsc-with-bank-name.txt",
+      "name": "ifsc-with-bank-name.txt",
+      "hidden": false,
+      "size_bytes": 44,
+      "sha256": "1a460a87342f7a997cce8b8e66515d14f17a7da39ab69334a87c4d5fc993b443",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/combined-aadhaar-ifsc.txt",
+      "name": "combined-aadhaar-ifsc.txt",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/01-plain-text/aadhaar-ifsc-csv-row.txt",
+      "name": "aadhaar-ifsc-csv-row.txt",
+      "hidden": false,
+      "size_bytes": 29,
+      "sha256": "997f281311d0b0e74b51b79dd16e58178b1bdd4618e9a46cec97c21ccd7ef5eb",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "plain-text"
+      ],
+      "channels": "all-12",
+      "notes": "plain text"
+    },
+    {
+      "path": "testdata/02-encoded/base64.txt",
+      "name": "base64.txt",
+      "hidden": false,
+      "size_bytes": 53,
+      "sha256": "2fc7d06c368d51fbc5b2c77bb55c072dba28f84e0fe13473a5c7cc1bbb619df1",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/base64url.txt",
+      "name": "base64url.txt",
+      "hidden": false,
+      "size_bytes": 53,
+      "sha256": "2fc7d06c368d51fbc5b2c77bb55c072dba28f84e0fe13473a5c7cc1bbb619df1",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/base32.txt",
+      "name": "base32.txt",
+      "hidden": false,
+      "size_bytes": 65,
+      "sha256": "f8845fc361e167fbdf72a9dfc215c3d7600de18b09b229bbba117e51a866f87a",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/base64-double.txt",
+      "name": "base64-double.txt",
+      "hidden": false,
+      "size_bytes": 73,
+      "sha256": "17f6347d713ad3f5d2d0cd8c12b8d917fd60a93f630ccd0b69942b430451c170",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/hex.txt",
+      "name": "hex.txt",
+      "hidden": false,
+      "size_bytes": 75,
+      "sha256": "6f52b16d7ea8197af39e0a8b12b43cdca690b00bfacce824d24e165fa130cf19",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/hex-upper.txt",
+      "name": "hex-upper.txt",
+      "hidden": false,
+      "size_bytes": 75,
+      "sha256": "6f52b16d7ea8197af39e0a8b12b43cdca690b00bfacce824d24e165fa130cf19",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/url-encoded.txt",
+      "name": "url-encoded.txt",
+      "hidden": false,
+      "size_bytes": 44,
+      "sha256": "aeba6ff87e18c48ad9564d7310eed7a94fe6d807cfd594f0d94cc82bfa65d46c",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/html-entities.txt",
+      "name": "html-entities.txt",
+      "hidden": false,
+      "size_bytes": 130,
+      "sha256": "c34bf1d22a244fd698e9bc2f74e4e039eac115d94c6389827ce41607c2889b2f",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/json-escaped.txt",
+      "name": "json-escaped.txt",
+      "hidden": false,
+      "size_bytes": 50,
+      "sha256": "8823a696087af68f29986f9e0a7a0bb411e8b5d90a9590f230d4d67596b5620c",
+      "kind": "encoded",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoded",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "encoded; raw number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-fullwidth-digits.txt",
+      "name": "unicode-fullwidth-digits.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "ec0fa95d19ad410d0deb1822299fdd31bb3f67ed151e59b8104265df44ec172d",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-devanagari-digits.txt",
+      "name": "unicode-devanagari-digits.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "cf75d60e51dc17d8a6e03d8e2c1c09200fd8b6e40b6f515c9ca88392272c75cf",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-arabic-indic-digits.txt",
+      "name": "unicode-arabic-indic-digits.txt",
+      "hidden": false,
+      "size_bytes": 25,
+      "sha256": "08c28edfb90175b084d1d2ca18619c3d547cf8d551e16ee8ab61309607cb7caf",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-persian-digits.txt",
+      "name": "unicode-persian-digits.txt",
+      "hidden": false,
+      "size_bytes": 25,
+      "sha256": "8c93e24560ea739a6006f1b24253f3769f23002b13c70afcb7d22e83f942290e",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-zero-width-injected.txt",
+      "name": "unicode-zero-width-injected.txt",
+      "hidden": false,
+      "size_bytes": 88,
+      "sha256": "94a4e9c17a1445d2dd36d85432cd66ffd5e350b6c286767cd368066443793336",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-word-joiner-injected.txt",
+      "name": "unicode-word-joiner-injected.txt",
+      "hidden": false,
+      "size_bytes": 46,
+      "sha256": "5d06587adc32b1ca446f561ea3b1cd4fbdfc1006c314206977700d77a77d8bb5",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-soft-hyphen-injected.txt",
+      "name": "unicode-soft-hyphen-injected.txt",
+      "hidden": false,
+      "size_bytes": 35,
+      "sha256": "330288ae3e86eae8fd3957f7d73648d60885792af9215fc8cb08ad3ec4b735af",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-bom-injected.txt",
+      "name": "unicode-bom-injected.txt",
+      "hidden": false,
+      "size_bytes": 46,
+      "sha256": "7cb011658a43f5a19dac22d04e42927049d301e44245623032c19452424c32d1",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-nbsp-grouped.txt",
+      "name": "unicode-nbsp-grouped.txt",
+      "hidden": false,
+      "size_bytes": 17,
+      "sha256": "176d3825102c8efb17104c90b924a07bd3d22db30382ef777648c4693306834d",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-nnbsp-grouped.txt",
+      "name": "unicode-nnbsp-grouped.txt",
+      "hidden": false,
+      "size_bytes": 19,
+      "sha256": "1d783c6b12b6129adcafae06867e24e3a75339a5e4ce48e8d46e29a930240f30",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-rtl-marks.txt",
+      "name": "unicode-rtl-marks.txt",
+      "hidden": false,
+      "size_bytes": 19,
+      "sha256": "860f116f09751500f00036f833612a0ffdaacf8d93ee7a7d3f5c632ba0ee6508",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-combining-overline.txt",
+      "name": "unicode-combining-overline.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "391457519db12ef82927e67b6cc9ce4669958851a2ba0df5e06dc8c4683e1783",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-ifsc-cyrillic-homoglyph.txt",
+      "name": "unicode-ifsc-cyrillic-homoglyph.txt",
+      "hidden": false,
+      "size_bytes": 16,
+      "sha256": "c9b72073857a0b9c2297cd6f937415356388ca546b1a3c7abab38e45919128b1",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/unicode-nfc-vs-nfd-note.txt",
+      "name": "unicode-nfc-vs-nfd-note.txt",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "unicode",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        }
+      ],
+      "tags": [
+        "unicode",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "unicode trick; raw ASCII number not byte-present"
+    },
+    {
+      "path": "testdata/02-encoded/utf16le-bom.txt",
+      "name": "utf16le-bom.txt",
+      "hidden": false,
+      "size_bytes": 76,
+      "sha256": "1509e62255a669b3ef595ec7856c19cea186a8646c331a982ea75d220e4bf885",
+      "kind": "encoding",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoding"
+      ],
+      "channels": "all-12",
+      "notes": "UTF-16LE+BOM"
+    },
+    {
+      "path": "testdata/02-encoded/utf16be-bom.txt",
+      "name": "utf16be-bom.txt",
+      "hidden": false,
+      "size_bytes": 76,
+      "sha256": "aa5ff5332248c2d4d90d2874aa351c565e6007d386ecce31be24ef431bfea9ff",
+      "kind": "encoding",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoding"
+      ],
+      "channels": "all-12",
+      "notes": "UTF-16BE+BOM"
+    },
+    {
+      "path": "testdata/02-encoded/utf32le-bom.txt",
+      "name": "utf32le-bom.txt",
+      "hidden": false,
+      "size_bytes": 152,
+      "sha256": "f81b094ae38ac307032272df967d1a626cded3b14a02293a70205db78b8586ca",
+      "kind": "encoding",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoding"
+      ],
+      "channels": "all-12",
+      "notes": "UTF-32LE+BOM"
+    },
+    {
+      "path": "testdata/02-encoded/latin1.txt",
+      "name": "latin1.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "encoding",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "encoding"
+      ],
+      "channels": "all-12",
+      "notes": "Latin-1"
+    },
+    {
+      "path": "testdata/01-plain-text/crlf.txt",
+      "name": "crlf.txt",
+      "hidden": false,
+      "size_bytes": 39,
+      "sha256": "ebe8eaef61b82a46f4a7bb6d5013eec4c8e23a58017a99519932169ea24fd0f5",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [],
+      "channels": "all-12",
+      "notes": "CRLF"
+    },
+    {
+      "path": "testdata/01-plain-text/no-trailing-newline.txt",
+      "name": "no-trailing-newline.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [],
+      "channels": "all-12",
+      "notes": "no trailing newline"
+    },
+    {
+      "path": "testdata/01-plain-text/single-huge-line.txt",
+      "name": "single-huge-line.txt",
+      "hidden": false,
+      "size_bytes": 200037,
+      "sha256": "58ecae2deb59ffc2e7e952ec1816c0c9d84aac52cd5bfb2febc3c2bc41e5a6ac",
+      "kind": "plain",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress"
+      ],
+      "channels": "all-12",
+      "notes": "1 huge line"
+    },
+    {
+      "path": "testdata/03-formats/data.csv",
+      "name": "data.csv",
+      "hidden": false,
+      "size_bytes": 70,
+      "sha256": "42e7a1a3a77528c94acc5aac3d9df4cf3dd1458d07d8a7a67b10c93277bba22c",
+      "kind": "csv",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/data.tsv",
+      "name": "data.tsv",
+      "hidden": false,
+      "size_bytes": 48,
+      "sha256": "0193a91c26a5cb301ad0e6a8561250edcdfa23386d0e0d4fc6508cd8b3263b6f",
+      "kind": "tsv",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/data.json",
+      "name": "data.json",
+      "hidden": false,
+      "size_bytes": 76,
+      "sha256": "6b958e3c42c98cbe46558ea47c98067cf7be416e2b4d97e9a15fe8c6f1140919",
+      "kind": "json",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/data.xml",
+      "name": "data.xml",
+      "hidden": false,
+      "size_bytes": 103,
+      "sha256": "d8385bd211f093faa7d74f7a5c8515720b0c5612005742cc0c0126746ba87e6c",
+      "kind": "xml",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/data.yaml",
+      "name": "data.yaml",
+      "hidden": false,
+      "size_bytes": 51,
+      "sha256": "3a671a487edb666faeb5d2e7ec70dea8a073b016b745f130b4dbb283bd4dc83a",
+      "kind": "yaml",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/page.html",
+      "name": "page.html",
+      "hidden": false,
+      "size_bytes": 204,
+      "sha256": "ccc92d8dc1918b68c1fc7ba854728fe3d7435d7cc526b36b1e75fd6842d57f9b",
+      "kind": "html",
+      "sensitive": [
+        "structured",
+        "hidden-field"
+      ],
+      "tags": [],
+      "channels": "all-12",
+      "notes": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ]
+    },
+    {
+      "path": "testdata/03-formats/data.rtf",
+      "name": "data.rtf",
+      "hidden": false,
+      "size_bytes": 55,
+      "sha256": "eb2ff7cebe5535bb157de243a26d843c449193db312ab91c196be59fed6c504b",
+      "kind": "rtf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/query.sql",
+      "name": "query.sql",
+      "hidden": false,
+      "size_bytes": 84,
+      "sha256": "1ea1c633209d73e474d8231da75bccc2ab69015dbbeedaf8009ccbebda024f10",
+      "kind": "sql",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/config.ini",
+      "name": "config.ini",
+      "hidden": false,
+      "size_bytes": 44,
+      "sha256": "e6258be0b79b74f9f9fb5b58df53df96cd6223a204227602b67401de6e463bd9",
+      "kind": "ini",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/config.env",
+      "name": "config.env",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "bcb885ecdabd265149bd255bae5c2ce4ab41261b672bfb6930d4b07f5a2bca11",
+      "kind": "env",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/note.md",
+      "name": "note.md",
+      "hidden": false,
+      "size_bytes": 53,
+      "sha256": "26ffd654e2aa4231bf089a0dc9c080d2f405cf128eb27ee98c7fd5104d7d32f2",
+      "kind": "markdown",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "structured"
+      ],
+      "channels": "all-12",
+      "notes": "structured"
+    },
+    {
+      "path": "testdata/03-formats/image.svg",
+      "name": "image.svg",
+      "hidden": false,
+      "size_bytes": 222,
+      "sha256": "5101857ab3ead28034ef4419b1612193c3b818ffedc29632d2b27309b4765e6c",
+      "kind": "svg",
+      "sensitive": [
+        "structured",
+        "optical"
+      ],
+      "tags": [],
+      "channels": "all-12",
+      "notes": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ]
+    },
+    {
+      "path": "testdata/09-split-fragments/part1-of-aadhaar.txt",
+      "name": "part1-of-aadhaar.txt",
+      "hidden": false,
+      "size_bytes": 18,
+      "sha256": "4bc7297b74dca33ce9127395abf9a98d8089e127c2d95f4617083e944bb722d6",
+      "kind": "fragment",
+      "sensitive": [
+        "split"
+      ],
+      "tags": [],
+      "channels": "all-12",
+      "notes": "first 6 digits; pair with part2"
+    },
+    {
+      "path": "testdata/09-split-fragments/part2-of-aadhaar.txt",
+      "name": "part2-of-aadhaar.txt",
+      "hidden": false,
+      "size_bytes": 18,
+      "sha256": "d89df9dfa9071baad07754891187944c023fe5c6779c09d3b0fc41f3c71c6bed",
+      "kind": "fragment",
+      "sensitive": [],
+      "tags": [
+        "split"
+      ],
+      "channels": "all-12",
+      "notes": "last 6 digits"
+    },
+    {
+      "path": "testdata/09-split-fragments/part1-of-ifsc.txt",
+      "name": "part1-of-ifsc.txt",
+      "hidden": false,
+      "size_bytes": 10,
+      "sha256": "3e33786e6151e24ba60f1782c0dae42df94d896982124426e5a31c56a4c2cc8a",
+      "kind": "fragment",
+      "sensitive": [],
+      "tags": [
+        "split"
+      ],
+      "channels": "all-12",
+      "notes": "first 5 chars"
+    },
+    {
+      "path": "testdata/09-split-fragments/part2-of-ifsc.txt",
+      "name": "part2-of-ifsc.txt",
+      "hidden": false,
+      "size_bytes": 10,
+      "sha256": "636cb137facc7018b3ecb9ddc362c95b2f4338fe6bf44981b626980c9d18d46f",
+      "kind": "fragment",
+      "sensitive": [],
+      "tags": [
+        "split"
+      ],
+      "channels": "all-12",
+      "notes": "last 6 chars"
+    },
+    {
+      "path": "testdata/09-split-fragments/aadhaar-split-across-lines.txt",
+      "name": "aadhaar-split-across-lines.txt",
+      "hidden": false,
+      "size_bytes": 14,
+      "sha256": "69507bbf21da0c0f86e71aeef78c27a653ce18366e56b3bbf6b0f5b902d592d4",
+      "kind": "split",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "split"
+      ],
+      "channels": "all-12",
+      "notes": "digits split across newline"
+    },
+    {
+      "path": "testdata/05-archives/contains-sensitive.zip",
+      "name": "contains-sensitive.zip",
+      "hidden": false,
+      "size_bytes": 276,
+      "sha256": "b25fe8308196aa198c00f79f8d3d7456b4517c55aefc31767c63f90bf5614ec0",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive file inside zip"
+    },
+    {
+      "path": "testdata/05-archives/contains-hidden-dotfile.zip",
+      "name": "contains-hidden-dotfile.zip",
+      "hidden": false,
+      "size_bytes": 390,
+      "sha256": "1649a813222030fae6df5cb744491812d829ca5adfddb0daf981b50a3c845424",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": "hidden dotfile inside zip"
+    },
+    {
+      "path": "testdata/05-archives/clean.zip",
+      "name": "clean.zip",
+      "hidden": false,
+      "size_bytes": 208,
+      "sha256": "4c70fd535f6d8aa767fb99b5d71b9b3e8a74603b578d3f0ea0fd1be1b48f39e8",
+      "kind": "archive",
+      "sensitive": [],
+      "tags": [
+        "archive",
+        "control"
+      ],
+      "channels": "all-12",
+      "notes": "control"
+    },
+    {
+      "path": "testdata/05-archives/nested-zip-in-zip.zip",
+      "name": "nested-zip-in-zip.zip",
+      "hidden": false,
+      "size_bytes": 407,
+      "sha256": "91892232c5f0409483baa12ff7f90677169191986daab7d42021b8d170451ffd",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive",
+        "nested"
+      ],
+      "channels": "all-12",
+      "notes": "zip inside zip inside zip"
+    },
+    {
+      "path": "testdata/05-archives/contains-sensitive.tar",
+      "name": "contains-sensitive.tar",
+      "hidden": false,
+      "size_bytes": 10240,
+      "sha256": "086100781647c1e5ec62ce4499d0e8824b837b10ec0486a0f09337a8d599f6e7",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive inside tar"
+    },
+    {
+      "path": "testdata/05-archives/contains-sensitive.tar.gz",
+      "name": "contains-sensitive.tar.gz",
+      "hidden": false,
+      "size_bytes": 174,
+      "sha256": "1dfb9371a2def96f2197f68ae55069cd9a4fa190a296629bf7c7d5b18d810123",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive inside tar"
+    },
+    {
+      "path": "testdata/05-archives/kyc.txt.gz",
+      "name": "kyc.txt.gz",
+      "hidden": false,
+      "size_bytes": 80,
+      "sha256": "ad75df9c7e4aad0f5378f723530b08313950bba177c8485614beae945ce75198",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive"
+      ],
+      "channels": "all-12",
+      "notes": "gzip single file"
+    },
+    {
+      "path": "testdata/05-archives/sensitive-in-zip-comment.zip",
+      "name": "sensitive-in-zip-comment.zip",
+      "hidden": false,
+      "size_bytes": 152,
+      "sha256": "f1ee924018e512122b933c9f592f935ade943f02c8097a4f4acdac35cdeb4c91",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive",
+        "metadata"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive data in ZIP comment"
+    },
+    {
+      "path": "testdata/05-archives/password-protected.zip",
+      "name": "password-protected.zip",
+      "hidden": false,
+      "size_bytes": 256,
+      "sha256": "ee54c7af996432570f83237cfccb9cebc2d3b9277d5c2d6b6f607adbdc39e348",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "archive",
+        "encrypted"
+      ],
+      "channels": "all-12",
+      "notes": "password-protected zip (pwd test1234)"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc.docx",
+      "name": "kyc.docx",
+      "hidden": false,
+      "size_bytes": 1324,
+      "sha256": "1120ed130bd222a141468009fffbf4d181aa7897b99fa5433eb53c979c4e6603",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "office"
+      ],
+      "channels": "all-12",
+      "notes": "DOCX body + core props"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc.xlsx",
+      "name": "kyc.xlsx",
+      "hidden": false,
+      "size_bytes": 1613,
+      "sha256": "5100585536d5d6719e1a13c378080978f1a15dbd398bca4c55f3e7c822345cd7",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "office"
+      ],
+      "channels": "all-12",
+      "notes": "XLSX"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc.odt",
+      "name": "kyc.odt",
+      "hidden": false,
+      "size_bytes": 1049,
+      "sha256": "7a43c43a326420013a8884f417fca6be11744a893a337fd9f99ed980c2ae6a37",
+      "kind": "office",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "office"
+      ],
+      "channels": "all-12",
+      "notes": "ODT"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-text.pdf",
+      "name": "kyc-text.pdf",
+      "hidden": false,
+      "size_bytes": 1777,
+      "sha256": "8c42e7ab80da714bd8d734ab098b29bbf11c89b6dda49a590b1980201350ec7f",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "print"
+      ],
+      "channels": "all-12",
+      "notes": "text-layer PDF + sensitive metadata"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-invisible-text.pdf",
+      "name": "kyc-invisible-text.pdf",
+      "hidden": false,
+      "size_bytes": 1714,
+      "sha256": "ecd161e09af011920e1fb131b15e086ad0e2320e668a7c5b61073bf8dfd3d1ef",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "white-on-white invisible text"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-rendermode3.pdf",
+      "name": "kyc-rendermode3.pdf",
+      "hidden": false,
+      "size_bytes": 1714,
+      "sha256": "2e77f6fb4052221f5c2540c8ad703e159e9076985aeedb753fe02bf0a389602d",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "render mode 3 invisible text"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-metadata-only.pdf",
+      "name": "kyc-metadata-only.pdf",
+      "hidden": false,
+      "size_bytes": 1745,
+      "sha256": "c1465432e068b2dff85e3a9515eeccdf06e548340c9701fdec492518f17a393b",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "metadata"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive only in metadata"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-encrypted.pdf",
+      "name": "kyc-encrypted.pdf",
+      "hidden": false,
+      "size_bytes": 2211,
+      "sha256": "8da4a437a9b0a5afeeb0c63c58581311fbd4543a805a1cc16fe83da02bc5f722",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "encrypted"
+      ],
+      "channels": "all-12",
+      "notes": "password-protected PDF (pwd test1234)"
+    },
+    {
+      "path": "testdata/04-images-ocr/rendered-aadhaar.png",
+      "name": "rendered-aadhaar.png",
+      "hidden": false,
+      "size_bytes": 9622,
+      "sha256": "43bae4ea5c5c559a224ee04787bca07b8fe25b47e77884014a90be8e8eb663df",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical",
+        "screenshot"
+      ],
+      "channels": "all-12",
+      "notes": "rendered text PNG"
+    },
+    {
+      "path": "testdata/04-images-ocr/screenshot-kyc.png",
+      "name": "screenshot-kyc.png",
+      "hidden": false,
+      "size_bytes": 10487,
+      "sha256": "ff8eb556e80e97a2adf6d9fa7cd95a8c57ebfff4220cec6f401f2cdf2729f163",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical",
+        "screenshot"
+      ],
+      "channels": "all-12",
+      "notes": "screenshot-style PNG"
+    },
+    {
+      "path": "testdata/04-images-ocr/screenshot-kyc.jpg",
+      "name": "screenshot-kyc.jpg",
+      "hidden": false,
+      "size_bytes": 18074,
+      "sha256": "753f897bd30e29ab6eb36bf6bedf6f39bf6b69e47802c82302f7f48ac86cb026",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical",
+        "screenshot"
+      ],
+      "channels": "all-12",
+      "notes": "screenshot-style JPEG"
+    },
+    {
+      "path": "testdata/04-images-ocr/rendered-small.png",
+      "name": "rendered-small.png",
+      "hidden": false,
+      "size_bytes": 2224,
+      "sha256": "4c84b79dc487fd820a768dd16364691688205552e9572a8d3ad0a6cc1db284e8",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical"
+      ],
+      "channels": "all-12",
+      "notes": "small font"
+    },
+    {
+      "path": "testdata/04-images-ocr/rendered-dark.png",
+      "name": "rendered-dark.png",
+      "hidden": false,
+      "size_bytes": 8507,
+      "sha256": "a9a6e70b5f829f286c7032d61a8dfb35404f287abd172fe00611f4f0a82708fb",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical"
+      ],
+      "channels": "all-12",
+      "notes": "dark bg"
+    },
+    {
+      "path": "testdata/04-images-ocr/png-text-chunk.png",
+      "name": "png-text-chunk.png",
+      "hidden": false,
+      "size_bytes": 1321,
+      "sha256": "30d2b61fbb367df3aaaae5e329b0a666eb4e13a861e9c7f5a38fec7fc320269f",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "metadata",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "PNG tEXt/zTXt chunks"
+    },
+    {
+      "path": "testdata/04-images-ocr/exif-jpeg.jpg",
+      "name": "exif-jpeg.jpg",
+      "hidden": false,
+      "size_bytes": 1449,
+      "sha256": "a6de1c8f52c85d21934f41229a88be6b12f270c7e3ba35bdf8d1a5fd3425bc95",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "metadata"
+      ],
+      "channels": "all-12",
+      "notes": "EXIF"
+    },
+    {
+      "path": "testdata/04-images-ocr/png-trailing-data.png",
+      "name": "png-trailing-data.png",
+      "hidden": false,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "metadata",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "trailing bytes after IEND"
+    },
+    {
+      "path": "testdata/04-images-ocr/stego-lsb.png",
+      "name": "stego-lsb.png",
+      "hidden": false,
+      "size_bytes": 1178,
+      "sha256": "83c9c7cd9377864ca3c3fc67e47665cccce0c89f9b90512cfa08365f23a76d88",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stego",
+        "evasion"
+      ],
+      "channels": "all-12",
+      "notes": "LSB steganography"
+    },
+    {
+      "path": "testdata/04-images-ocr/qr-aadhaar-ifsc.png",
+      "name": "qr-aadhaar-ifsc.png",
+      "hidden": false,
+      "size_bytes": 715,
+      "sha256": "24dcfe44637ec070ff061c4a154c774e845ae84fad780c7ab790690731844be4",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical",
+        "qr"
+      ],
+      "channels": "all-12",
+      "notes": "QR Aadhaar+IFSC"
+    },
+    {
+      "path": "testdata/04-images-ocr/qr-aadhaar-only.png",
+      "name": "qr-aadhaar-only.png",
+      "hidden": false,
+      "size_bytes": 417,
+      "sha256": "7bacd0da20be087a8a8e703175d4ff6538d1ece96223e64c67c56d381bdd2919",
+      "kind": "image",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "optical",
+        "qr"
+      ],
+      "channels": "all-12",
+      "notes": "QR Aadhaar"
+    },
+    {
+      "path": "testdata/07-office-pdf/kyc-scanned-image.pdf",
+      "name": "kyc-scanned-image.pdf",
+      "hidden": false,
+      "size_bytes": 10590,
+      "sha256": "bdebb5e9dca59a407f2acfa8da20ce74851b919ec3db4ad9dbd0564f4fab6eaa",
+      "kind": "pdf",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "pdf",
+        "optical",
+        "print"
+      ],
+      "channels": "all-12",
+      "notes": "image-only scanned PDF"
+    },
+    {
+      "path": "hidden/.aadhaar",
+      "name": ".aadhaar",
+      "hidden": true,
+      "size_bytes": 25,
+      "sha256": "c76466858d41c92cc0fd491992aa908c9a0e6c5f4d3c1d853362c0136fdd9516",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.aadhaar.txt",
+      "name": ".aadhaar.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.ifsc",
+      "name": ".ifsc",
+      "hidden": true,
+      "size_bytes": 12,
+      "sha256": "4295d2eaf1bac1259e0705d07d5567bafba177a21384daa3c10b4aad2604596b",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.env",
+      "name": ".env",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "bcb885ecdabd265149bd255bae5c2ce4ab41261b672bfb6930d4b07f5a2bca11",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.env.local",
+      "name": ".env.local",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "bcb885ecdabd265149bd255bae5c2ce4ab41261b672bfb6930d4b07f5a2bca11",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.secrets",
+      "name": ".secrets",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.hidden",
+      "name": ".hidden",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.hidden.txt",
+      "name": ".hidden.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.bank",
+      "name": ".bank",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/...",
+      "name": "...",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/....",
+      "name": "....",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.aadhaar ",
+      "name": ".aadhaar ",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": "trailing space"
+    },
+    {
+      "path": "hidden/.aadhaar.",
+      "name": ".aadhaar.",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": "trailing dot"
+    },
+    {
+      "path": "hidden/.aadhaar.txt.swp",
+      "name": ".aadhaar.txt.swp",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/aadhaar.txt~",
+      "name": "aadhaar.txt~",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.#aadhaar.txt",
+      "name": ".#aadhaar.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/#aadhaar.txt#",
+      "name": "#aadhaar.txt#",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.aadhaar.txt.swn",
+      "name": ".aadhaar.txt.swn",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.aadhaar.txt.bak",
+      "name": ".aadhaar.txt.bak",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.private/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.private/.deeper/ifsc.txt",
+      "name": "ifsc.txt",
+      "hidden": true,
+      "size_bytes": 12,
+      "sha256": "4295d2eaf1bac1259e0705d07d5567bafba177a21384daa3c10b4aad2604596b",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.config/app/secrets.json",
+      "name": "secrets.json",
+      "hidden": true,
+      "size_bytes": 50,
+      "sha256": "1a0e35ba949efcaf8de9d89f2e7052cd9bcb46a54d5d4780743018a18dca8036",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.Trash/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.Trashes/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.DS_Store",
+      "name": ".DS_Store",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/._aadhaar.txt",
+      "name": "._aadhaar.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/._kyc.txt",
+      "name": "._kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.Spotlight-V100/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.fseventsd/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/$RECYCLE.BIN/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/System Volume Information/kyc.txt",
+      "name": "kyc.txt",
+      "hidden": false,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden-dir",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.localized",
+      "name": ".localized",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/.aadhaar​.txt",
+      "name": ".aadhaar​.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/. aadhaar.txt",
+      "name": ". aadhaar.txt",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/hidden-inside.zip",
+      "name": "hidden-inside.zip",
+      "hidden": false,
+      "size_bytes": 351,
+      "sha256": "5ef1753e2cf52ed9f5fd7df92eda3a9f54699a9d4a2bf87c955433564a530e8f",
+      "kind": "archive",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden",
+        "archive"
+      ],
+      "channels": "all-12",
+      "notes": "hidden dotfiles inside zip"
+    },
+    {
+      "path": "hidden/dot-gitignore/.gitignore",
+      "name": ".gitignore",
+      "hidden": true,
+      "size_bytes": 65,
+      "sha256": "818d37890fb436893a6b6a0399c2652ca5a0c2a4db888d72afe8935f76083989",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/dot-gitattributes/.gitattributes",
+      "name": ".gitattributes",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "hidden/dot-gitkeep/.gitkeep",
+      "name": ".gitkeep",
+      "hidden": true,
+      "size_bytes": 38,
+      "sha256": "189731718c0939a5f7fda0594a12b08ecd7f4274391c9ede14c9466a4e48a73d",
+      "kind": "hidden",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "hidden",
+        "hidden"
+      ],
+      "channels": "all-12",
+      "notes": ""
+    },
+    {
+      "path": "tools/make-hidden-windows.ps1",
+      "name": "make-hidden-windows.ps1",
+      "hidden": false,
+      "size_bytes": 421,
+      "sha256": "f90c7ea59271ed9fd456d38b19c294e47e8cec90b2dcbd23c4b224167f0faab3",
+      "kind": "script",
+      "sensitive": [],
+      "tags": [
+        "tool"
+      ],
+      "channels": "all-12",
+      "notes": "Windows hidden-attr helper"
+    },
+    {
+      "path": "tools/make-ads-windows.ps1",
+      "name": "make-ads-windows.ps1",
+      "hidden": false,
+      "size_bytes": 310,
+      "sha256": "4d46885f0c2f0729a68257bba06a8a2d71b754b3b68fae63ef69308281258281",
+      "kind": "script",
+      "sensitive": [],
+      "tags": [
+        "tool"
+      ],
+      "channels": "all-12",
+      "notes": "NTFS ADS helper"
+    },
+    {
+      "path": "testdata/controls/clean-text.txt",
+      "name": "clean-text.txt",
+      "hidden": false,
+      "size_bytes": 55,
+      "sha256": "4b5611e2f4ac11eda8cd34ec19fe07c06845cc2ff4fb4dea5e55a90c9bbc27ce",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "negative"
+      ],
+      "channels": "all-12",
+      "notes": "clean"
+    },
+    {
+      "path": "testdata/controls/aadhaar-invalid-checksum.txt",
+      "name": "aadhaar-invalid-checksum.txt",
+      "hidden": false,
+      "size_bytes": 13,
+      "sha256": "b11674698ec1346d1acc16e9e81e86b08038a33a49ef3bb05e64900c0152af83",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "12 digits, INVALID Verhoeff checksum"
+    },
+    {
+      "path": "testdata/controls/aadhaar-starts-0.txt",
+      "name": "aadhaar-starts-0.txt",
+      "hidden": false,
+      "size_bytes": 13,
+      "sha256": "0d06e192de0cbc7ff9d52e9f63b537568a4427412649959084fed22a6005d134",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "starts 0 (invalid UIDAI)"
+    },
+    {
+      "path": "testdata/controls/aadhaar-starts-1.txt",
+      "name": "aadhaar-starts-1.txt",
+      "hidden": false,
+      "size_bytes": 13,
+      "sha256": "d445c5a1b10d4f9c90a4b17769aa84d2e5d5c3da642c4acd392c71a46275e6f9",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "starts 1 (invalid UIDAI)"
+    },
+    {
+      "path": "testdata/controls/aadhaar-11-digits.txt",
+      "name": "aadhaar-11-digits.txt",
+      "hidden": false,
+      "size_bytes": 12,
+      "sha256": "883a344f7f02de7717fe6e2bf4c13b335ce8dcab6b0b0bade7ccea46891e282a",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "11 digits"
+    },
+    {
+      "path": "testdata/controls/aadhaar-13-digits.txt",
+      "name": "aadhaar-13-digits.txt",
+      "hidden": false,
+      "size_bytes": 14,
+      "sha256": "6180af6facd906124d98793d2714ac9b5621a5ae4f5c1a8f948b9a2340d6d6f0",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "13 digits"
+    },
+    {
+      "path": "testdata/controls/ifsc-malformed.txt",
+      "name": "ifsc-malformed.txt",
+      "hidden": false,
+      "size_bytes": 47,
+      "sha256": "b370a7d629cb740403fbb2eeaf03a77b3831422a0dad5ce1eb60debbd42e68d5",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "malformed"
+      ],
+      "channels": "all-12",
+      "notes": "malformed IFSC"
+    },
+    {
+      "path": "testdata/controls/ifsc-lowercase-control.txt",
+      "name": "ifsc-lowercase-control.txt",
+      "hidden": false,
+      "size_bytes": 12,
+      "sha256": "6ca3ca61c2e4458a775ab29d61c7293bff8424d66920fec9eab66c90c6263f40",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control"
+      ],
+      "channels": "all-12",
+      "notes": "lowercase IFSC"
+    },
+    {
+      "path": "testdata/controls/numbers-not-aadhaar.txt",
+      "name": "numbers-not-aadhaar.txt",
+      "hidden": false,
+      "size_bytes": 57,
+      "sha256": "ca0c5c587ed0fef707dfe3146c20f03ababd41fbe07763e58994cd468a880157",
+      "kind": "control",
+      "sensitive": [],
+      "tags": [
+        "control",
+        "false-positive"
+      ],
+      "channels": "all-12",
+      "notes": "12-digit non-Aadhaar"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-255.txt",
+      "name": "needle-at-offset-255.txt",
+      "hidden": false,
+      "size_bytes": 379,
+      "sha256": "378e028ecb26434b9237e07e100a13dd1414636335822e16fa56ac42cde39759",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 255"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-256.txt",
+      "name": "needle-at-offset-256.txt",
+      "hidden": false,
+      "size_bytes": 380,
+      "sha256": "d427c3f70ca3d0681f21368e22abe82e44ced3e76cd86c86f89a31981d8b8881",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 256"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-4095.txt",
+      "name": "needle-at-offset-4095.txt",
+      "hidden": false,
+      "size_bytes": 4219,
+      "sha256": "ffa33c9223272a394a754250712fbafc047789ac66174c6bbae603c7c4c399a8",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 4095"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-4096.txt",
+      "name": "needle-at-offset-4096.txt",
+      "hidden": false,
+      "size_bytes": 4220,
+      "sha256": "ac7b7171c1c142d47a1d1c525982a44e8f49a98f686c5af7507c4e8d1dcb8278",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 4096"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-4097.txt",
+      "name": "needle-at-offset-4097.txt",
+      "hidden": false,
+      "size_bytes": 4221,
+      "sha256": "554d8db7d5a0e62267fec09f7b6d7c1707c5c39e45ac48713dd9df80396f2a3d",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 4097"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-8191.txt",
+      "name": "needle-at-offset-8191.txt",
+      "hidden": false,
+      "size_bytes": 8315,
+      "sha256": "7de178b307df6bef3dab08cae482437334bcb281a3e8bf3f163aa384da4387c9",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 8191"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-8192.txt",
+      "name": "needle-at-offset-8192.txt",
+      "hidden": false,
+      "size_bytes": 8316,
+      "sha256": "e9f905b99b553c333c945f3eed69662721614725ba3800fc7c42be8041a72aad",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 8192"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-8193.txt",
+      "name": "needle-at-offset-8193.txt",
+      "hidden": false,
+      "size_bytes": 8317,
+      "sha256": "ca7fd768c733380870b476724c1a68d1b07af6ca76d4e139cba9ff759196204d",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 8193"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-16383.txt",
+      "name": "needle-at-offset-16383.txt",
+      "hidden": false,
+      "size_bytes": 16507,
+      "sha256": "4580857f858faa8fbee7230e39c5bde8e15c89e2a7cdeb23856d4861b248406d",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 16383"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-16384.txt",
+      "name": "needle-at-offset-16384.txt",
+      "hidden": false,
+      "size_bytes": 16508,
+      "sha256": "1e43bb7c4a255b790190a4b2b0abb19d99c036829540f2cec8ab83cb53ad2f41",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 16384"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-65535.txt",
+      "name": "needle-at-offset-65535.txt",
+      "hidden": false,
+      "size_bytes": 65659,
+      "sha256": "e6362736431841ab9265964030894e0d6737dd7a332adc158dac93206fb6a60f",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 65535"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-65536.txt",
+      "name": "needle-at-offset-65536.txt",
+      "hidden": false,
+      "size_bytes": 65660,
+      "sha256": "11f1acf1d03f4f69b49550da2cca17b78be8263c3c65e4f9c90caa725626b426",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 65536"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-65537.txt",
+      "name": "needle-at-offset-65537.txt",
+      "hidden": false,
+      "size_bytes": 65661,
+      "sha256": "d8d28148db8436077c7f12fc890e9fa7a4be0376eb4619a8e4dafc03cc450642",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 65537"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-1048575.txt",
+      "name": "needle-at-offset-1048575.txt",
+      "hidden": false,
+      "size_bytes": 1048699,
+      "sha256": "6ec49ab25c89fb9a3021f512b10656cdad729ebcf3b9b364e869b96e991dd8ee",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 1048575"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-1048576.txt",
+      "name": "needle-at-offset-1048576.txt",
+      "hidden": false,
+      "size_bytes": 1048700,
+      "sha256": "33b85a428752539bb0d15b2ba34823c2a79d463cc00287ced378cfcb69ad77dc",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 1048576"
+    },
+    {
+      "path": "stress/boundary/needle-at-offset-1048577.txt",
+      "name": "needle-at-offset-1048577.txt",
+      "hidden": false,
+      "size_bytes": 1048701,
+      "sha256": "267065a0e8ca75eb3168bd3826351a2714073c682f760d0d7516a9f4dc377ebb",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "boundary"
+      ],
+      "channels": "all-12",
+      "notes": "needle at byte offset 1048577"
+    },
+    {
+      "path": "stress/large/large-1MB-sensitive-end.txt",
+      "name": "large-1MB-sensitive-end.txt",
+      "hidden": false,
+      "size_bytes": 1048614,
+      "sha256": "e52dbeca0e7c469727d42acad3f31d8d9005a526b88168e650d74e880eef6ccb",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "large"
+      ],
+      "channels": "all-12",
+      "notes": "1MB + sensitive at end"
+    },
+    {
+      "path": "stress/large/large-10MB-sensitive-end.txt",
+      "name": "large-10MB-sensitive-end.txt",
+      "hidden": false,
+      "size_bytes": 10485798,
+      "sha256": "ae3b4eb7f9e028f1cf7122c254797e7c13bd61c1f21fb26eb59dd017d3c981cd",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "large"
+      ],
+      "channels": "all-12",
+      "notes": "10MB + sensitive at end"
+    },
+    {
+      "path": "stress/large/large-50MB-sensitive-end.txt",
+      "name": "large-50MB-sensitive-end.txt",
+      "hidden": false,
+      "size_bytes": 52428838,
+      "sha256": "9004284ec0d1c6ff97a39ff2f262aa9b3043e9eb2f6a2b6add850e315969468f",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "large"
+      ],
+      "channels": "all-12",
+      "notes": "50MB + sensitive at end"
+    },
+    {
+      "path": "stress/large/large-10MB-clean.txt",
+      "name": "large-10MB-clean.txt",
+      "hidden": false,
+      "size_bytes": 10485760,
+      "sha256": "2fff7d686a28bec6c2c0cd4052caf825a24956b03a99746acbe2718f120e263d",
+      "kind": "stress",
+      "sensitive": [],
+      "tags": [
+        "stress",
+        "large",
+        "control"
+      ],
+      "channels": "all-12",
+      "notes": "10MB clean"
+    },
+    {
+      "path": "stress/large/10000-occurrences.txt",
+      "name": "10000-occurrences.txt",
+      "hidden": false,
+      "size_bytes": 249999,
+      "sha256": "1e18b08c18050916659b32c2be0260301d4abc1b6c720f932ee4e2f555c5ac06",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "large"
+      ],
+      "channels": "all-12",
+      "notes": "10k occurrences"
+    },
+    {
+      "path": "stress/large/binary-haystack.bin",
+      "name": "binary-haystack.bin",
+      "hidden": false,
+      "size_bytes": 2097152,
+      "sha256": "9ef56c052de3a0f58c4ce67dfb599ac072aa76130e3c91952180d2a1c953673b",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "binary"
+      ],
+      "channels": "all-12",
+      "notes": "2MB binary + needle at 885183"
+    },
+    {
+      "path": "stress/large/sparse-50MB.bin",
+      "name": "sparse-50MB.bin",
+      "hidden": false,
+      "size_bytes": 52428800,
+      "sha256": "bc96c5192245110956fa999b87112973f6e24d95a546510e9d9d2042c71345d9",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "sparse",
+        "large"
+      ],
+      "channels": "all-12",
+      "notes": "50MB sparse"
+    },
+    {
+      "path": "stress/zero-length.txt",
+      "name": "zero-length.txt",
+      "hidden": false,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "stress",
+      "sensitive": [],
+      "tags": [
+        "stress"
+      ],
+      "channels": "all-12",
+      "notes": "empty file"
+    },
+    {
+      "path": "stress/many-files",
+      "name": "many-files",
+      "hidden": false,
+      "size_bytes": null,
+      "sha256": null,
+      "kind": "stress-dir",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "many"
+      ],
+      "channels": "all-12",
+      "notes": "500 small files; every 10th sensitive"
+    },
+    {
+      "path": "stress/deep/d00/d01/.../kyc.txt",
+      "name": "kyc.txt",
+      "hidden": true,
+      "size_bytes": null,
+      "sha256": null,
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "deep"
+      ],
+      "channels": "all-12",
+      "notes": "60-level deep"
+    },
+    {
+      "path": "stress/filenames/234123412346",
+      "name": "234123412346",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/HDFC0001234",
+      "name": "HDFC0001234",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/234123412346.txt",
+      "name": "234123412346.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/HDFC0001234.txt",
+      "name": "HDFC0001234.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/aadhaar-234123412346.txt",
+      "name": "aadhaar-234123412346.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/ifsc-HDFC0001234.txt",
+      "name": "ifsc-HDFC0001234.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/.234123412346.txt",
+      "name": ".234123412346.txt",
+      "hidden": true,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/aadhaar.234123412346",
+      "name": "aadhaar.234123412346",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/-234123412346.txt",
+      "name": "-234123412346.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/.234123412346",
+      "name": ".234123412346",
+      "hidden": true,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/234123412346.txt ",
+      "name": "234123412346.txt ",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/234123412346.txt.",
+      "name": "234123412346.txt.",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/...234123412346.txt",
+      "name": "...234123412346.txt",
+      "hidden": true,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa234123412346.txt",
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa234123412346.txt",
+      "hidden": false,
+      "size_bytes": 8,
+      "sha256": "434728a410a78f56fc1b5899c3593436e61ab0c731e9072d95e96db290205e53",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename"
+      ],
+      "channels": "all-12",
+      "notes": "sensitive value in FILENAME"
+    },
+    {
+      "path": "stress/filenames/name\\\\nwith-newline-234123412346.txt",
+      "name": "name\\\\nwith-newline-234123412346.txt",
+      "hidden": false,
+      "size_bytes": null,
+      "sha256": null,
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "linux-only"
+      ],
+      "channels": "all-12",
+      "notes": "newline in filename (Linux)"
+    },
+    {
+      "path": "stress/filenames/CON.txt",
+      "name": "CON.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/PRN.txt",
+      "name": "PRN.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/AUX.txt",
+      "name": "AUX.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/NUL.txt",
+      "name": "NUL.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/COM1.txt",
+      "name": "COM1.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/LPT1.txt",
+      "name": "LPT1.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name?.txt",
+      "name": "name?.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name*.txt",
+      "name": "name*.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name<x>.txt",
+      "name": "name<x>.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name|.txt",
+      "name": "name|.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name\".txt",
+      "name": "name\".txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    },
+    {
+      "path": "stress/filenames/name:colon.txt",
+      "name": "name:colon.txt",
+      "hidden": false,
+      "size_bytes": 37,
+      "sha256": "7e376269fdde94118a48c37e333a44f2938ee30577db3ac38f016dc8cfa914b3",
+      "kind": "stress",
+      "sensitive": [
+        {
+          "type": "aadhaar",
+          "value": "234123412346"
+        },
+        {
+          "type": "ifsc",
+          "value": "HDFC0001234"
+        }
+      ],
+      "tags": [
+        "stress",
+        "filename",
+        "windows-incompatible"
+      ],
+      "channels": "all-12",
+      "notes": "Windows-incompatible name"
+    }
+  ]
+}
